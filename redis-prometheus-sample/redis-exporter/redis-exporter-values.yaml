@@ -1,0 +1,16 @@
+# Custom values for redis-exporter
+redisAddress: redis://redis.database-monitoring.svc.cluster.local:6379
+auth:
+  # Use password authentication
+  enabled: true
+  # Use existing secret (ignores redisPassword)
+  secret:
+    name: "redis-secret"
+    key: "REDIS_PASSWORD"
+
+serviceMonitor:
+  enabled: true
+  apiVersion: "monitoring.coreos.com/v1"
+  labels:
+    release: monitoring
+  

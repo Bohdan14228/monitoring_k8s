@@ -1,0 +1,22 @@
+# PostgreSQL Exporter Helm Values
+config:
+  ## The datasource properties on config are passed through helm tpl function.
+  ## ref: https://helm.sh/docs/developing_charts/#using-the-tpl-function
+  datasource:
+    # Specify one of both datasource or datasourceSecret
+    host: 'postgresql.database-monitoring.svc.cluster.local'
+    port: "5432"
+    userSecret:
+      name: 'postgresql-secret'
+      key: 'POSTGRES_USER'
+    passwordSecret:
+      name: 'postgresql-secret'
+      key: 'POSTGRES_PASSWORD'
+
+serviceMonitor:
+  # When set true then use a ServiceMonitor to configure scraping
+  enabled: true
+  # Specify the API version for the ServiceMonitor
+  apiVersion: "monitoring.coreos.com/v1"
+  labels:
+    release: monitoring
